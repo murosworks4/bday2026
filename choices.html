@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choices for Jobelle</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(15px, 4vw, 30px);
+
+    background-image: url("folderforbday/32131211.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* FIX mobile lag */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+}
+
+/* OVERLAY */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,180,120,0.2), rgba(0,0,0,0.75));
+    z-index: 0;
+}
+
+/* PARTICLES */
+body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity: 0.2;
+    animation: moveParticles 60s linear infinite;
+    z-index: 0;
+}
+
+@keyframes moveParticles {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+/* CONTENT */
+.content {
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 1.5s ease;
+    width: 100%;
+    max-width: 700px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(38px, 9vw, 70px);
+    margin-bottom: 15px;
+}
+
+/* TEXT BOX */
+p {
+    margin: 0 auto 30px;
+    font-size: clamp(14px, 3.5vw, 20px);
+    line-height: 1.6;
+
+    background: rgba(255, 255, 255, 0.15);
+    padding: clamp(15px, 4vw, 25px);
+    border-radius: 20px;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* BUTTON GRID */
+.navigation {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: clamp(10px, 3vw, 20px);
+    margin-bottom: 30px;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: clamp(12px, 3vw, 16px);
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-weight: bold;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.4);
+
+    transition: 0.3s;
+    font-size: clamp(13px, 3vw, 16px);
+}
+
+button span {
+    font-size: clamp(20px, 5vw, 26px);
+}
+
+button:hover {
+    transform: translateY(-6px) scale(1.04);
+    background: #ff6b81;
+    box-shadow: 0 10px 25px rgba(255,107,129,0.5);
+}
+
+/* BACK BUTTON */
+.back-btn button {
+    max-width: 180px;
+    margin: 0 auto;
+    padding: 10px;
+    font-size: 14px;
+    background: rgba(0,0,0,0.3);
+}
+
+.back-btn button:hover {
+    background: #333;
+}
+
+/* EXTRA SMALL DEVICES */
+@media (max-width: 400px) {
+    h1 {
+        font-size: 34px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="content">
+
+    <h1>For You, Jobelle</h1>
+
+    <p>
+       Pili ka Mahal hehehe
+    </p>
+
+    <nav class="navigation">
+
+        <a href="pictures.html">
+            <button>
+                <span>📸</span>
+                Pictures
+            </button>
+        </a>
+
+        <a href="letters.html">
+            <button>
+                <span>💌</span>
+                Letter
+            </button>
+        </a>
+
+        <a href="cake.html">
+            <button>
+                <span>🎂</span>
+                Cake
+            </button>
+        </a>
+
+    </nav>
+
+    <div class="back-btn">
+        <a href="hbday.html">
+            <button>⬅ Back</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

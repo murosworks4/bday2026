@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moment</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: url("folderforbday/32131211.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    font-family: 'Playfair Display', serif;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* FIX for mobile background lag */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,180,120,0.2), rgba(0,0,0,0.85));
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 2s ease;
+    padding: 20px;
+    max-width: 90%;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(40px, 8vw, 75px);
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: clamp(14px, 3vw, 20px);
+    opacity: 0.85;
+    margin-bottom: 30px;
+}
+
+/* CAKE RESPONSIVE */
+.cake {
+    position: relative;
+    width: clamp(150px, 40vw, 220px);
+    height: clamp(120px, 35vw, 160px);
+    margin: 0 auto 30px;
+}
+
+.layer {
+    position: absolute;
+    width: 100%;
+    height: 40%;
+    border-radius: 15px;
+    background: linear-gradient(#ff6b81, #ff3e5f);
+    bottom: 0;
+}
+
+.layer.top {
+    bottom: 45%;
+    width: 80%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(#ff9aa2, #ff6b81);
+}
+
+.icing {
+    position: absolute;
+    bottom: 70%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 20%;
+    background: white;
+    border-radius: 15px;
+}
+
+.candle {
+    position: absolute;
+    bottom: 85%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6%;
+    height: 25%;
+    background: repeating-linear-gradient(
+        45deg,
+        white,
+        white 4px,
+        #ff6b81 4px,
+        #ff6b81 8px
+    );
+}
+
+.flame {
+    position: absolute;
+    top: -40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    height: 60%;
+    background: radial-gradient(circle, #ffd27f, orange);
+    border-radius: 50%;
+    animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: translateX(-50%) scaleY(1); }
+    to { transform: translateX(-50%) scaleY(1.3); }
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: absolute;
+    color: #ff6b81;
+    font-size: clamp(12px, 3vw, 20px);
+    animation: floatUp linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* CONFETTI */
+.confetti {
+    position: absolute;
+    width: clamp(4px, 1vw, 8px);
+    height: clamp(4px, 1vw, 8px);
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-10vh) rotate(0deg);
+    }
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* BUTTON */
+button {
+    padding: clamp(10px, 2vw, 14px) clamp(20px, 5vw, 30px);
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.4);
+    backdrop-filter: blur(8px);
+
+    transition: 0.3s;
+    font-size: clamp(12px, 3vw, 16px);
+}
+
+button:hover {
+    background: #ff6b81;
+    transform: scale(1.05);
+}
+
+/* SMALL DEVICES EXTRA CLEANUP */
+@media (max-width: 480px) {
+    .heart:nth-child(n+4),
+    .confetti:nth-child(n+4) {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEARTS -->
+<div class="heart" style="left:10%; animation-duration:6s;">❤</div>
+<div class="heart" style="left:30%; animation-duration:8s;">❤</div>
+<div class="heart" style="left:50%; animation-duration:7s;">❤</div>
+<div class="heart" style="left:70%; animation-duration:9s;">❤</div>
+<div class="heart" style="left:90%; animation-duration:6.5s;">❤</div>
+
+<!-- CONFETTI -->
+<div class="confetti" style="left:15%; background:#ff6b81; animation-duration:5s;"></div>
+<div class="confetti" style="left:35%; background:#ffd27f; animation-duration:6s;"></div>
+<div class="confetti" style="left:55%; background:#6bcBef; animation-duration:4s;"></div>
+<div class="confetti" style="left:75%; background:#c77dff; animation-duration:7s;"></div>
+<div class="confetti" style="left:85%; background:#ff9aa2; animation-duration:5.5s;"></div>
+
+<div class="content">
+    <h1>Happy Birthday Jobelle 🤩</h1>
+    <p>Make a wish 🤗</p>
+
+    <div class="cake">
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+        <div class="icing"></div>
+        <div class="layer top"></div>
+        <div class="layer"></div>
+    </div>
+
+    <a href="choices.html">
+        <button>⬅ Back</button>
+    </a>
+</div>
+
+</body>
+</html>

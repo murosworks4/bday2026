@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picpic</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+
+            background-image: url("folderforbday/32131211.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            text-align: center;
+            position: relative;
+        }
+
+        /* overlay */
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(255,180,120,0.2), rgba(0,0,0,0.75));
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(32px, 7vw, 60px);
+            margin-bottom: clamp(20px, 5vw, 40px);
+            text-shadow: 0 0 20px rgba(255,150,150,0.7);
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: clamp(15px, 2.5vw, 30px);
+
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+
+            justify-items: center;
+        }
+
+        /* POLAROID */
+        .polaroid {
+            background: white;
+            padding: 10px 10px 25px;
+            border-radius: 12px;
+
+            width: 100%;
+            max-width: 180px;
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            position: relative;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .polaroid img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .caption {
+            font-family: 'Patrick Hand', cursive;
+            color: #333;
+            margin-top: 8px;
+            font-size: clamp(12px, 2.5vw, 14px);
+        }
+
+        /* tape effect */
+        .polaroid::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 15px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 3px;
+        }
+
+        /* tilt effect */
+        .polaroid:nth-child(odd) {
+            transform: rotate(-2deg);
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .polaroid:hover {
+            transform: scale(1.08) rotate(0deg);
+            z-index: 2;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 999;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 10px;
+        }
+
+        /* BUTTON */
+        .back-btn {
+            margin-top: 30px;
+        }
+
+        button {
+            width: 100%;
+            max-width: 250px;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(8px);
+
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #ff6b81;
+            box-shadow: 0 10px 25px rgba(255,107,129,0.5);
+        }
+
+        /* TABLET */
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 500px;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 500px) {
+            body {
+                padding: 15px;
+                background-attachment: scroll;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                max-width: 300px;
+            }
+
+            .polaroid {
+                max-width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="content">
+
+        <h2>Moments to remember</h2>
+
+        <div class="grid">
+
+            <div class="polaroid" onclick="openImg(this)">
+                <img src="folderforbday/11211222.jpg">
+                <div class="caption">Yass Naman Pt na siya</div>
+            </div>
+
+            <div class="polaroid" onclick="openImg(this)">
+                <img src="folderforbday/1213.jpg">
+                <div class="caption">So Ganda 😍</div>
+            </div>
+
+            <div class="polaroid" onclick="openImg(this)">
+                <img src="folderforbday/12323.jpg">
+                <div class="caption">Siryus siya</div>
+            </div>
+
+            <div class="polaroid" onclick="openImg(this)">
+                <img src="folderforbday/1232323123.jpg">
+                <div class="caption">Heart Heart</div>
+            </div>
+
+            <div class="polaroid" onclick="openImg(this)">
+                <img src="folderforbday/213213.jpg">
+                <div class="caption">Ganda ni Ma'am</div>
+            </div>
+
+            <div class="polaroid" onclick="openImg(this)">
+                <img src="folderforbday/32111.jpg">
+                <div class="caption">Couple</div>
+            </div>
+
+            <div class="polaroid" onclick="openImg(this)">
+                <img src="folderforbday/3213243.jpg">
+                <div class="caption">Love Love</div>
+            </div>
+
+            <div class="polaroid" onclick="openImg(this)">
+                <img src="folderforbday/323211.jpg">
+                <div class="caption">Always Remember</div>
+            </div>
+
+        </div>
+
+        <div class="back-btn">
+            <a href="choices.html">
+                <button>⬅ Back</button>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeImg()">
+        <img id="lightbox-img">
+    </div>
+
+    <script>
+        function openImg(el) {
+            const img = el.querySelector("img").src;
+            document.getElementById("lightbox-img").src = img;
+            document.getElementById("lightbox").style.display = "flex";
+        }
+
+        function closeImg() {
+            document.getElementById("lightbox").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
